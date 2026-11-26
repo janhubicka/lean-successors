@@ -135,3 +135,7 @@ with genuine fat-tree `Reduces` and the actual row lift
 operations before the noncontinuity claim itself can be
 called kernel certified. See
 [the fat-to-shape transfer audit](docs/wiki/Fat-Tree-to-Shape-Map-Transfer.md).
+
+## Licence
+
+The project-owned Lean formalisation and software scripts are available under [Apache-2.0](LICENSE), including the source at the BANANA dependency revision `d9be105f73ca5a0f3f411b87d4c2419d0eb94753`. Material previously made available under CC0 remains available under that irrevocable dedication; its original text is preserved in [LICENSE-CC0](LICENSE-CC0). This change does not withdraw earlier permissions, newly license manuscript material under Apache-2.0, or alter third-party notices.
