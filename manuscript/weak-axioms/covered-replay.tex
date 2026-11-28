@@ -1,0 +1,302 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AM}{\mathcal{AM}}
+\title{A covered replay axiom for successor monoids}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\section{Scope}
+
+This is a replacement proposal for M4 in the experimental
+weak axioms of \texttt{axioms-snapshot.tex}, not an alteration
+of the established strong successor-tree theorem.
+We retain the closed monoid, canonical consecutive completion
+and block factorisation. For the ordinary fat-row proof one
+must also retain or separately prove the requisite one-gap
+decomposition and geometric factorisation of row blocks.
+In particular the old M1--M4 package with an arbitrary small
+designated alphabet is insufficient for global Ramsey
+theory, as established by the parity examples.
+
+The new local hypothesis will not require one common canonical
+word product to represent every full insertion letter.
+This is necessary in the full-type application: two different
+one-gap type maps may have the same inserted base vertex,
+and their canonical word evaluations can disagree on the
+relations between later inserted vertices. No recording
+prefix can repair that literal discrepancy.
+
+\section{Covered replay}
+
+For clarity we first formulate the finite combinatorial
+principle with its actual front separated from the word
+alphabet. Let $\Delta$ be a set of actual letters,
+$X$ a set of approximations, and $\mathcal B$ a set of
+admissible two-row blocks. The actual evaluations are
+\[
+ b[*],\ b[e]\in X\quad(b\in\mathcal B,\ e\in\Delta).
+\]
+In the intended application $b[*]=b\restriction_{\le p}$
+and $b[e]=(b\circ e)\restriction_{\le p}$, where $\Delta$
+consists of \emph{all} one-gap maps at level $p$.
+Write
+\[
+                  \operatorname{Front}(b)
+                     =\{b[*]\}\cup\{b[e]:e\in\Delta\}.
+\]
+
+For a finite word alphabet $\Gamma$, let $\Gamma^{\le N}$
+be its words of length at most $N$.
+A starred line $L$ is a variable word, $L(a)$ is its
+evaluation at $a\in\Gamma$, and $L(*)$ is the prefix
+before its first variable. Its inputs are $\Gamma\cup\{*\}$.
+
+\begin{definition}[Covered replay]\label{def:covered}
+There exist finite sets $\Gamma$ and $J$ such that,
+for each $N$, there are functions
+\[
+                w_i:\Gamma^{\le N}\longrightarrow X
+                \qquad(i\in J)
+\]
+with the following property for every starred line $L$
+of length at most $N$. There is one block $b\in\mathcal B$
+such that
+\[
+ \operatorname{Front}(b)\subseteq\bigcup_{i\in J} C_i,
+ \qquad C_i=\{w_i(L(a)):a\in\Gamma\cup\{*\}\},
+ \tag{CR1}
+\]
+and the intersection graph of the $C_i$ is connected.
+Equivalently, it has a rooted spanning tree; choose its
+root $i_0$ so that $w_{i_0}(L(*))=b[*]$.
+We require such a root. The graph, the root and
+the block may all depend on the line, but not on a
+colouring.
+\end{definition}
+
+The word alphabet, the index set of profiles, and their
+finite cardinalities are fixed before the window $N$
+is chosen. The functions on the word window may depend
+on $N$ but must be fixed before the colouring or its
+homogeneous line is selected. This avoids a circular
+Hales--Jewett bound depending on the number of profiles
+needed to describe its own output.
+Coverage is required for the whole actual front,
+not just one chosen representative for each underlying
+base successor. Different profiles may meet at a
+nonstarred evaluation. In particular we do not
+require a common base for all profiles or an overlap
+hierarchy independent of the selected line.
+
+For the full Ramsey theorem take $X$ to consist of the
+actual full finite maps; for a restricted theorem one
+can instead take a specified projection of those maps.
+This choice is part of the statement, not a
+consequence of covered replay.
+
+\begin{theorem}[Covered-window pigeonhole]\label{thm:covered}
+Suppose the full front admits covered replay.
+For every finite colouring $\chi$ of $X$ there exists
+a block $b$ for which $\chi$ is constant on
+$\operatorname{Front}(b)$.
+\end{theorem}
+\begin{proof}
+Let the colour set be $r$. The finite form of
+starred Hales--Jewett gives a window $N$ for
+the finite alphabet $\Gamma$ and the finite colour
+set $r^J$. Choose the functions $w_i$ for that
+window, and colour a word $w$ by the tuple
+$(\chi(w_i(w)))_{i\in J}$. Obtain a monochromatic
+starred line $L$. Each $C_i$ has a constant
+$\chi$-colour. Along an edge of the intersection
+graph the two colours coincide. Connectivity
+therefore makes them all equal to the colour
+of $b[*]$. Apply (CR1).
+\end{proof}
+
+The original full-alphabet seeded realisation axiom
+implies this hypothesis: take a single profile
+$w_0(w)=g_{s\mathbin{{}^\frown}w}$ with the recorded
+prefix $s$. The implication does not apply if only
+a proper designated alphabet was used in the old M4.
+The new hypothesis permits a different word alphabet,
+different word evaluations for each profile, and
+line-dependent overlaps instead of literal equality
+of each output with its canonical word product.
+
+The proof is the finite-profile argument, with its
+coverage and connectedness requirements combined
+into the colour-free realisation data. A Lean
+implementation is \texttt{SuccessorTree/Block/CoveredWindowReplay.lean}.
+Its endpoints are
+\texttt{coveredWindowReplayPigeonhole},
+\texttt{coveredReplayPigeonhole}, and
+\texttt{hasCoveredReplay\_of\_seeded}.
+The finite-window compactness lemma is in
+\texttt{SuccessorTree/HalesJewett/FiniteWindow.lean}.
+This is not a new abstract Ellentuck proof.
+In the binary history setting, the independently
+proved relative line, row factorisation and fusion
+lemmas would apply to the full realisable front
+once this hypothesis is verified at every level.
+
+\section{A stronger negative control}
+
+Removing unrestricted duplication without replacing
+its combinatorial content fails even with full
+one-gap decomposition, not merely under weak
+block factorisation.
+
+\begin{proposition}\label{prop:constants}
+There is a closed successor monoid on the full binary
+word tree satisfying canonical completion, block
+factorisation, and original one-gap decomposition
+M2$'$; it satisfies old seeded M4 for a singleton
+designated alphabet at every level. Nevertheless
+its full local two-row front is not Ramsey.
+\end{proposition}
+\begin{proof}
+Use the ordinary binary tree and the monoid of
+increasing coordinate insertions with \emph{constant}
+letters at every omitted coordinate. Thus a map is
+specified by a strictly increasing level map
+$\lambda:\omega\to\omega$ and a bit at each
+position outside $\lambda[\omega]$.
+For a word of length $n$, place its $i$th letter
+at coordinate $\lambda(i)$ for $i<n$, and use
+the prescribed constants at all omitted
+coordinates below $\lambda(n)$.
+
+The identity, composition and stable limits are
+of the same form. The canonical consecutive
+continuation exists uniquely: add no further
+skipped coordinates. Removing any skipped
+coordinate preserves this form, and reinserting
+its constant bit gives original M2$'$.
+To extend a canonical prefix by a further
+selected level, insert the prescribed constant
+block immediately after the preceding selected
+letter. This gives weak M3.
+
+At any level, take as designated alphabet the
+one-gap map inserting the constant $0$.
+Every unary starred word is realised with
+an all-zero prefix and all-zero tail about
+the selected letter. Hence old seeded M4
+holds with empty seed for this alphabet.
+
+At the root, a two-level block is described
+by a constant head $u$ and a constant tail $v$.
+Its actual front contains
+\[
+                      u,\quad u0v,\quad u1v.
+\]
+The parity of the number of $1$'s differs
+between the last two words. Thus no two-row
+block has a homogeneous full front for this
+two-colouring. By Theorem~\ref{thm:covered}
+the monoid cannot admit covered replay of
+its full front with finite word and profile
+alphabets.
+\end{proof}
+
+This example is distinct from the odd-variable
+monoid of the earlier weak-axiom audit.
+It keeps the original one-gap decomposition
+but has no nonconstant copying operation.
+The finite parity kernel is the theorem
+\texttt{constantPadding\_no\_fullLine} in
+the new Lean file. The implication excluding
+covered replay is
+\texttt{constantPadding\_not\_coveredReplay}.
+The whole constant-insertion monoid instance
+above is a mathematical argument, not a
+claimed Lean construction.
+
+\section{The binary full-type application}
+
+Use the class-type-respecting continuation
+convention of the EuroComb project, including
+preservation of the joint ages of all future
+types. No free-level predicates are added.
+For details see the parallel research note
+\href{https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-weak-replay.tex}
+{\texttt{binary-weak-replay.tex}}.
+
+A history map is determined at a level by its
+enlarged bases and the complete singleton-type
+actions. Restricting to each individual omitted
+vertex produces a word of one-point insertion
+profiles. This forgets only the relations
+among those omitted vertices.
+A fixed prefix can record every possible
+insertion profile: use a canonical product of
+all the letters. For a starred line, start
+with its canonical prefix after the recording.
+At a child base, use the selected extension for
+the first variable, then insert twins of
+recorded vertices for constants and twins of
+that selected vertex for the remaining
+variables. Uniform twins exist in every
+finite binary strong amalgamation class.
+The same block works for all realisable
+actions with the same child base. The
+projected profile word is exactly the desired
+starred word in all evaluations. Thus covered
+replay with one profile holds for this
+projection, using the \emph{full} actual
+alphabet rather than representatives.
+
+It does not follow that this is a monoid
+quotient: outer maps may depend on the
+inter-vertex relations forgotten by the
+projection. Therefore this local projected
+pigeonhole does not establish relative A4
+for the full history space.
+
+For $K_k$-free graphs, $k\geq3$, an additional
+fact is available. If an inserted vertex has
+type $q$ over its base, it cannot be adjacent
+to the image of the future type $q$.
+If the neighbourhood of $q$ contains a
+largest clique of size $t$, realise $k-1-t$
+future vertices of type $q$ as a clique.
+Adjacency to all of them would introduce
+a $K_k$. Thus every insertion has the same
+neutral self-incidence on its own type.
+
+Consequently, for the fibre of all insertion
+actions with a fixed tuple of base successors,
+canonical word products have independent
+new vertices. Constants within this fibre
+can be inserted independently, and variables
+can be realised by independent twins of the
+selected vertex. This gives exact literal
+full-map replay for the entire fibre.
+Transversal alphabets, with one action per
+available successor at each base, already
+admit exact replay by TRAP.
+
+A fixed product transversal meets every
+fibre, so these exact alphabets cover the
+full alphabet with connected overlaps
+on their inputs. The open problem is to
+realise their word-profile lines in
+\emph{one common block}, with the overlap
+identities (CR1) on the full maps.
+Separate blocks, or forgetting the
+inter-vertex base geometry, would not
+verify this hypothesis. No full binary
+TRAP Ramsey theorem is claimed here.
+
+\end{document}
