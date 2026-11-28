@@ -1,3 +1,4 @@
+import SuccessorTree.Block.CoveredWindowReplay
 import SuccessorTree.Block.SeededPigeonhole
 import SuccessorTree.Block.FiniteWindowPigeonhole
 import SuccessorTree.Block.ParityFatObstruction
@@ -70,3 +71,9 @@ import SuccessorTree.FatTree.GappedBasic
 #print axioms SuccessorTree.Block.ParityFat.split_preserves_global_word
 #print axioms SuccessorTree.Block.ParityFat.split_first_not_admissible
 #print axioms SuccessorTree.Block.ParityFat.split_next_not_admissible
+
+#print axioms SuccessorTree.Block.coveredWindowReplayPigeonhole
+#print axioms SuccessorTree.Block.coveredReplayPigeonhole
+#print axioms SuccessorTree.Block.hasCoveredReplay_of_seeded
+#print axioms SuccessorTree.Block.constantPadding_no_fullLine
+#print axioms SuccessorTree.Block.constantPadding_not_coveredReplay

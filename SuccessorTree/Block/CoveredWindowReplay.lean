@@ -161,9 +161,7 @@ theorem constantPadding_no_fullLine :
   rintro ⟨⟨head, tail⟩, h⟩
   have h0 := h (.letter false)
   have h1 := h (.letter true)
-  simp only [constantPaddingApply, ParityFat.weight_append,
-    ParityFat.weight, Bool.false_eq_true, if_false, if_true, Nat.add_zero]
-    at h0 h1
+  simp [constantPaddingApply, ParityFat.weight_append, ParityFat.weight] at h0 h1
   omega
 
 /-- In particular no covered replay with finite word and profile alphabets
