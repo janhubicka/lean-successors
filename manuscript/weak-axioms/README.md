@@ -63,15 +63,19 @@ See [binary-functorial-insertions.tex](https://github.com/janhubicka/All-those-b
 The restrictions of class insertion actions along full-type maps are
 surjective by TRAP. Least or greatest adjoint extensions give strictly
 compositional sections in free classes, posets and the finite lattice
-metric classes. A finite meet-semilattice test covers 88 of the 112
-labelled strong-amalgamation three-colour triangle palettes; the six
-square palettes also have unique lifts above a separating root.
+metric classes. All 112 labelled strong-amalgamation three-colour
+triangle palettes now have functorial lifts above suitable roots.
+The meet-semilattice test handles 88; the square quotient handles six;
+the four remaining representatives are structurally two-part classes
+with relatively free pair colours or nested equivalence relations.
 
 `SuccessorTree/Block/FunctorialInsertionLifts.lean` formalises the generic
 section, composition and identity statements for these adjoints. Its
-six reports are included in the focused audit. The concrete adjunctions
-and annotated history construction are written proofs, not covered by
-the generic Lean endpoints.
+six reports passed the focused audit at `58ce156d4149994a10cbefe768e8368ada1363ba`
+([run 46195693832](https://github.com/janhubicka/lean-successors/actions/runs/46195693832)):
+62 exact named reports passed and 632 Lean source files passed integrity
+checks. The concrete adjunctions and annotated history construction
+are written proofs, not covered by the generic Lean endpoints.
 
 Recording a full insertion map at each successor yields a closed
 annotated history monoid with literal full-alphabet M4 and the
@@ -81,6 +85,14 @@ need accommodate every undecorated map into it. The triangle-free
 neutral-versus-twin example exhibits the failure. Do not claim the
 unmarked TRAP theorem by forgetting these annotations, and do not
 merge the weak branch as a completed general theorem.
+
+The companion [binary-aged-full-types.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-aged-full-types.tex)
+now proves the unmarked actual-map Ramsey theorem for all finitely
+constrained binary free-amalgamation classes, including multiple singleton
+diagrams, by anchored coding and neutral-gap lift/return embeddings.
+The four exceptional triangle palettes also have unmarked rooted proofs.
+This uses the existing aged-embedding theorem and does not establish
+covered replay on the general undecorated history monoid.
 
 ## Exact patch base and order
 
