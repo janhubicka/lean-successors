@@ -37,10 +37,25 @@ full-map front. Separate projected or fibre-wise lines do not imply it.
 The projected word data are not a left-compatible monoid quotient in
 general. Do not claim unrestricted weak Ramsey, A4, or envelope results.
 
-The new Lean implementation is undergoing the focused branch CI;
-the old checked endpoint reports do not certify the new axiom or its
-application. No experimental branch should be merged as a completed
-global Ramsey theorem.
+The focused branch CI passed at proof commit
+`d45d0ed3717c5b8cddf8eefa1cd507781069b10d` ([run 46190697783](https://github.com/janhubicka/lean-successors/actions/runs/46190697783)).
+All 56 exact named axiom reports use only standard Lean axioms, and the
+integrity scan passed on 631 Lean source files. This certifies the
+conditional local covered-replay theorem and its negative controls,
+not the concrete full binary TRAP instance or global weak A4.
+
+The companion project now also has an unmarked full-type Ramsey transfer
+for binary free-amalgamation classes with one singleton diagram, using
+Zucker's aged-embedding theorem; see
+[binary-aged-full-types.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-aged-full-types.tex).
+The note [binary-type-extension.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-type-extension.tex)
+proves arbitrary-subset extension for the metric and lattice-metric
+examples, and proves that fixed-default completion fails for every
+one-point extension over a poset base of size at least three.
+Adaptive completion alone still does not imply dense-matrix Ramsey.
+These results suggest pursuing a replay condition that combines adaptive
+extension with a genuine separation mechanism. No experimental branch
+should be merged as a completed global Ramsey theorem.
 
 ## Exact patch base and order
 
