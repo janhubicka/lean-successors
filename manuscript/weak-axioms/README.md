@@ -2,6 +2,46 @@
 
 This directory stores the experimental manuscript changes; it is not a replacement for main and must not be merged with the weak global Ramsey theorem still unresolved.
 
+## 28 November: rebased covered-replay experiment
+
+This working branch has been rebased (squashed) onto main at
+`3f5cbbb7342ba884420199737c431d57e0748df8`. The complete old history is
+preserved at `archive/weak-finite-window-pre-rebase-20261128`.
+The strong successor-tree theorem, its marked type-respecting application
+and main's newer exports are unchanged.
+
+See [covered-replay.tex](covered-replay.tex) for the replacement proposal.
+It specifies colour-free, connected finite-window profiles covering the
+**entire** actual one-row front. The word alphabet and profile count are
+fixed before the Hales–Jewett window is chosen; the word evaluations
+need not be canonical products of the full insertion letters.
+The overlap hierarchy and block may depend on the chosen line.
+The generic local theorem and negative control are in
+`SuccessorTree/Block/CoveredWindowReplay.lean`, with their exact named
+reports added to `scripts/CheckWeakBlockRamsey.lean`.
+
+| Interface | Scope |
+| --- | --- |
+| `HasCoveredWindowReplay`, `HasCoveredReplay` | proposed structural full-front certificate |
+| `coveredWindowReplayPigeonhole`, `coveredReplayPigeonhole` | local pigeonhole conditional on that certificate |
+| `hasCoveredReplay_of_seeded` | old seeded M4 with the full alphabet implies the new local certificate |
+| `constantPadding_no_fullLine`, `constantPadding_not_coveredReplay` | finite parity regression even for a monoid satisfying one-gap decomposition (English construction) |
+
+The new binary history work in
+[`binary-weak-replay.tex`](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-weak-replay.tex)
+proves projected full-alphabet replay by recording and uniform twins, and
+exact full-map replay inside each fixed-base-successor fibre for every
+K_k-free class, k >= 3. Transversal alphabets also have exact replay
+by TRAP. The missing property is a single simultaneous cover of the
+full-map front. Separate projected or fibre-wise lines do not imply it.
+The projected word data are not a left-compatible monoid quotient in
+general. Do not claim unrestricted weak Ramsey, A4, or envelope results.
+
+The new Lean implementation is undergoing the focused branch CI;
+the old checked endpoint reports do not certify the new axiom or its
+application. No experimental branch should be merged as a completed
+global Ramsey theorem.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.
