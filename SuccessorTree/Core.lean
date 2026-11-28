@@ -1,3 +1,7 @@
+import SuccessorTree.FatTree.BorelCone
+import SuccessorTree.FatTree.Section4Conditional
+import SuccessorTree.FatTree.RelativeCategory
+import SuccessorTree.FatTree.RelativeEA
 import SuccessorTree.FatTree.BorelImage
 import SuccessorTree.HalesJewett.AlphabetInduction
 import SuccessorTree.ShapeFiniteRamsey
