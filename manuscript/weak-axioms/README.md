@@ -57,6 +57,31 @@ These results suggest pursuing a replay condition that combines adaptive
 extension with a genuine separation mechanism. No experimental branch
 should be merged as a completed global Ramsey theorem.
 
+## Functorial lifts (28 November, later checkpoint)
+
+See [binary-functorial-insertions.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-functorial-insertions.tex).
+The restrictions of class insertion actions along full-type maps are
+surjective by TRAP. Least or greatest adjoint extensions give strictly
+compositional sections in free classes, posets and the finite lattice
+metric classes. A finite meet-semilattice test covers 88 of the 112
+labelled strong-amalgamation three-colour triangle palettes; the six
+square palettes also have unique lifts above a separating root.
+
+`SuccessorTree/Block/FunctorialInsertionLifts.lean` formalises the generic
+section, composition and identity statements for these adjoints. Its
+six reports are included in the focused audit. The concrete adjunctions
+and annotated history construction are written proofs, not covered by
+the generic Lean endpoints.
+
+Recording a full insertion map at each successor yields a closed
+annotated history monoid with literal full-alphabet M4 and the
+fat-row Ramsey theorem. This is a substantive change of objects:
+individual undecorated maps lift, but no fixed annotation of a target
+need accommodate every undecorated map into it. The triangle-free
+neutral-versus-twin example exhibits the failure. Do not claim the
+unmarked TRAP theorem by forgetting these annotations, and do not
+merge the weak branch as a completed general theorem.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.

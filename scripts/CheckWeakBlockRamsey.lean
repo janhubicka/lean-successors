@@ -1,3 +1,4 @@
+import SuccessorTree.Block.FunctorialInsertionLifts
 import SuccessorTree.Block.CoveredWindowReplay
 import SuccessorTree.Block.SeededPigeonhole
 import SuccessorTree.Block.FiniteWindowPigeonhole
@@ -77,3 +78,10 @@ import SuccessorTree.FatTree.GappedBasic
 #print axioms SuccessorTree.Block.hasCoveredReplay_of_seeded
 #print axioms SuccessorTree.Block.constantPadding_no_fullLine
 #print axioms SuccessorTree.Block.constantPadding_not_coveredReplay
+
+#print axioms SuccessorTree.Block.leftLift_section
+#print axioms SuccessorTree.Block.rightLift_section
+#print axioms SuccessorTree.Block.leftLift_comp
+#print axioms SuccessorTree.Block.rightLift_comp
+#print axioms SuccessorTree.Block.leftLift_id
+#print axioms SuccessorTree.Block.rightLift_id
