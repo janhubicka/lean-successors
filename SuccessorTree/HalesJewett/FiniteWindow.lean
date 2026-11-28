@@ -24,7 +24,7 @@ abbrev WindowWord (α : Type u) (N : Nat) :=
 `N`.  The raw line itself also has length at most `N`, so its star and every
 ordinary evaluation belong to the same window. -/
 def StarHJWindow (α : Type u) (κ : Type v)
-    [Fintype α] [Fintype κ] (N : Nat) : Prop :=
+    (N : Nat) : Prop :=
   ∀ colour : WindowWord α N → κ,
     ∃ (L : StarLine α) (hLen : L.word.length ≤ N),
       ∀ a : α,
