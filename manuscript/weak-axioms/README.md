@@ -114,6 +114,31 @@ from the original successor theorem; a single root working for all
 widths is still open. The weak branch is not a completed general
 Ramsey theorem.
 
+## Unbounded-width matrix checkpoint (29 November)
+
+The generic finite-colour density lemma passed focused CI at
+`65e0da76b37ce6c05e4d523fce757f9188ba64df`
+([run 46204750545](https://github.com/janhubicka/lean-successors/actions/runs/46204750545)):
+63 exact reports use only standard Lean axioms, and 633 Lean files
+passed the integrity scan.
+
+The companion [binary-relative-matrices.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-relative-matrices.tex)
+gives full unbounded-width raw matrices for finite-state colours and
+arbitrary multiplicity colours, including a combination of these two.
+The finite-state proof uses a minimal ideal of a finite monoid;
+the multiplicity proof uses Hales--Jewett and block rearrangement.
+These are written mathematical proofs, not yet Lean endpoints.
+They do not settle arbitrary ordered-word colours.
+
+A new parity counterexample rules out literal copying of increasing
+alphabets when the permitted variable alphabet is that of the
+ambient first variable position. More flexible block substitutions
+are not ruled out. Metric and triangle prefix retractions now give
+the same raw-to-actual reduction as the poset retraction. The companion
+binary-type-extension.tex also gives bounded failure certificates
+for arbitrary-subset extension in finitely constrained binary
+classes; this is not a finite decision procedure for TRAP itself.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.
