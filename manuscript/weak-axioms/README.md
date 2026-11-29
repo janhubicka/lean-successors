@@ -139,6 +139,24 @@ binary-type-extension.tex also gives bounded failure certificates
 for arbitrary-subset extension in finitely constrained binary
 classes; this is not a finite decision procedure for TRAP itself.
 
+## Unmarked endpoint rows (29 November)
+
+The companion [binary-trap-unmarked-rows.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-trap-unmarked-rows.tex)
+records only endpoint bases of gap blocks, and retains all possible
+class insertion maps between them. Block TRAP gives exact reduction
+via endpoints; the ordinary Halpern--Lauchli theorem gives its A.4.
+It has exact cone covering by realizations, and the usual unmarked
+bounded-envelope hypothesis, not the restricted fixed-annotation one.
+A relative vertex theorem works in every endpoint refinement, for
+all stems over a protected prefix.
+
+`SuccessorTree/Block/UnmarkedEndpointRows.lean` implements the
+abstract endpoint inclusion criterion and cofinal density (including
+finite vector colours), with no new source axioms. The class-map
+factorization input, actual endpoint-tree construction, Ellentuck
+axioms and full envelope/realization arguments remain English proofs.
+The individual realization finite-degree theorem is not established.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.

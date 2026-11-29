@@ -1,3 +1,4 @@
+import SuccessorTree.Block.UnmarkedEndpointRows
 import SuccessorTree.Block.RelativeColourDensity
 import SuccessorTree.Block.FunctorialInsertionLifts
 import SuccessorTree.Block.CoveredWindowReplay
@@ -88,3 +89,7 @@ import SuccessorTree.FatTree.GappedBasic
 #print axioms SuccessorTree.Block.rightLift_id
 
 #print axioms SuccessorTree.Block.exists_colourDenseAbove
+
+#print axioms SuccessorTree.Block.endpointFrontier_subset_iff
+#print axioms SuccessorTree.Block.exists_cofinalColourDenseAbove
+#print axioms SuccessorTree.Block.exists_cofinalVectorDenseAbove
