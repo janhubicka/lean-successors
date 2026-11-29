@@ -94,6 +94,26 @@ The four exceptional triangle palettes also have unmarked rooted proofs.
 This uses the existing aged-embedding theorem and does not establish
 covered replay on the general undecorated history monoid.
 
+## Relative next-vertex pigeonhole (29 November)
+
+See [binary-relative-pigeonhole.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-relative-pigeonhole.tex).
+The companion note proves a relative next-vertex Ramsey theorem for binary
+TRAP with the insertion property and a universal enumerated target. It
+uses density of a colour on the tree of class-map extensions, rather
+than replay. Singleton full maps (one singleton diagram, empty
+insertion root) and underlying extendible pairs follow. In posets
+every enumeration is universal, by singleton-domain extension.
+
+`SuccessorTree/Block/RelativeColourDensity.lean` formalises the generic
+finite-colour density lemma. The class-map factorisation, fusion,
+poset retraction and coding synchronisation remain English proofs.
+The full-map problem has been reduced to simultaneous joint extensions
+of a finite family with a common distinguished type. A raw poset word
+matrix suffices by the prefix retraction. Fixed-width matrices follow
+from the original successor theorem; a single root working for all
+widths is still open. The weak branch is not a completed general
+Ramsey theorem.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.

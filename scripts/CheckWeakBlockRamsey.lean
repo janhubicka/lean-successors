@@ -1,3 +1,4 @@
+import SuccessorTree.Block.RelativeColourDensity
 import SuccessorTree.Block.FunctorialInsertionLifts
 import SuccessorTree.Block.CoveredWindowReplay
 import SuccessorTree.Block.SeededPigeonhole
@@ -85,3 +86,5 @@ import SuccessorTree.FatTree.GappedBasic
 #print axioms SuccessorTree.Block.rightLift_comp
 #print axioms SuccessorTree.Block.leftLift_id
 #print axioms SuccessorTree.Block.rightLift_id
+
+#print axioms SuccessorTree.Block.exists_colourDenseAbove
