@@ -157,6 +157,19 @@ factorization input, actual endpoint-tree construction, Ellentuck
 axioms and full envelope/realization arguments remain English proofs.
 The individual realization finite-degree theorem is not established.
 
+## Bounded-envelope continuation profiles (30 November)
+
+The new `SuccessorTree/Block/FiniteProfileTests.lean` implements
+finite separating tests for a finite indexed family of profiles (at
+most the square of its cardinality many witness diagrams), equality
+from the tests, and uniqueness of an antichain hit along a decreasing
+trace. The manuscript
+[binary-trap-profile-spectrum.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-trap-profile-spectrum.tex)
+derives the finite family from bounded genuine envelopes, with no
+finite forbidden-family assumption. Its class-map, recovery and
+ordinary persistent-colour arguments remain written proofs.
+The three abstract endpoints are added to the focused audit.
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.
