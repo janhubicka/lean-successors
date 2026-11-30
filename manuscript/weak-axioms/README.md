@@ -170,6 +170,23 @@ finite forbidden-family assumption. Its class-map, recovery and
 ordinary persistent-colour arguments remain written proofs.
 The three abstract endpoints are added to the focused audit.
 
+## Least unmarked envelope closure (30 November)
+
+`SuccessorTree/Block/CriticalEnvelope.lean` implements the abstract
+least closed superset, monotonicity, idempotence, intersection closure
+and exact transport by maps that preserve the critical-level operator.
+The companion [binary-trap-envelope-closure.tex](https://github.com/janhubicka/All-those-big-Ramsey-degrees/blob/main/binary-trap-envelope-closure.tex)
+identifies criticality with failure of a full insertion matching the
+remaining selected types, and proves its preservation under class maps
+by TRAP. The actual relational criterion and the bounded simultaneous
+insertion tests remain written proofs; only the abstract closure laws
+and transport are implemented here.
+
+The previous finite profile test batch passed exact-head
+[run 46342449980](https://github.com/janhubicka/lean-successors/actions/runs/46342449980)
+at `304354e3d0bf0938aa5141207870af1007e79aa4` (69 named axiom reports,
+635 files passing the source integrity scan).
+
 ## Exact patch base and order
 
 Base source archive: `successor-v20-compact-axioms-sources.tgz`.

@@ -1,3 +1,4 @@
+import SuccessorTree.Block.CriticalEnvelope
 import SuccessorTree.Block.FiniteProfileTests
 import SuccessorTree.Block.UnmarkedEndpointRows
 import SuccessorTree.Block.RelativeColourDensity
@@ -98,3 +99,10 @@ import SuccessorTree.FatTree.GappedBasic
 #print axioms SuccessorTree.Block.exists_finiteProfileTests
 #print axioms SuccessorTree.Block.chain_profile_hit_unique
 #print axioms SuccessorTree.Block.profile_eq_of_tests
+
+#print axioms SuccessorTree.Block.CriticalEnvelope.close_closed
+#print axioms SuccessorTree.Block.CriticalEnvelope.close_least
+#print axioms SuccessorTree.Block.CriticalEnvelope.close_mono
+#print axioms SuccessorTree.Block.CriticalEnvelope.close_idem
+#print axioms SuccessorTree.Block.CriticalEnvelope.closed_inter
+#print axioms SuccessorTree.Block.CriticalEnvelope.image_close
